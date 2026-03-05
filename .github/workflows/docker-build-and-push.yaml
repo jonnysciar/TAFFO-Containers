@@ -3,10 +3,10 @@ name: Build and push Docker images
 on:
   push:
     branches:
-      - master
+      - main
   pull_request:
     branches:
-      - master
+      - main
 
 jobs:
   build-and-push:
@@ -35,7 +35,7 @@ jobs:
 
     env:
       REGISTRY: docker.io
-      IMAGE_NAME: ledmington/taffo-deps:${{ matrix.toolchain }}${{ matrix.version }}
+      IMAGE_NAME: niccolon/taffo-deps:${{ matrix.toolchain }}${{ matrix.version }}
 
     steps:
       - name: Free disk space
@@ -70,15 +70,15 @@ jobs:
           docker build -t ${REGISTRY}/${IMAGE_NAME} -f Dockerfile .
       
       - name: Log in to the Container registry
-        if: ${{ github.ref == 'refs/heads/master' }}
+        if: ${{ github.ref == 'refs/heads/main' }}
         uses: docker/login-action@9780b0c442fbb1117ed29e0efdff1e18412f7567
         with:
           registry: ${{ env.REGISTRY }}
-          username: ledmington
+          username: niccolon
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Push Docker image
-        if: ${{ github.ref == 'refs/heads/master' }}
+        if: ${{ github.ref == 'refs/heads/main' }}
         id: push
         run: |
           docker push ${REGISTRY}/${IMAGE_NAME}
