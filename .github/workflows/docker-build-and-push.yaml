@@ -23,6 +23,10 @@ jobs:
       matrix:
         include:
           - toolchain: llvm
+            version: 15
+          - toolchain: llvm
+            version: 16
+          - toolchain: llvm
             version: 17
           - toolchain: llvm
             version: 18
@@ -32,7 +36,9 @@ jobs:
             version: 20
           - toolchain: llvm
             version: 21
-
+          - toolchain: llvm
+            version: 22
+ 
     env:
       REGISTRY: docker.io
       IMAGE_NAME: niccolon/taffo-deps:${{ matrix.toolchain }}${{ matrix.version }}
